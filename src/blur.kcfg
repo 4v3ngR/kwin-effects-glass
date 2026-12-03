@@ -20,6 +20,9 @@
         <entry name="ExcludeDecorations" type="Bool">
             <default>false</default>
         </entry>
+        <entry name="ExcludeWidgets" type="Bool">
+            <default>false</default>
+        </entry>
         <entry name="ExcludeTooltips" type="Bool">
             <default>false</default>
         </entry>

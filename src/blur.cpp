@@ -1609,6 +1609,11 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.autoTintAlphaRangeLocation, QVector2D(m_settings.general.autoTintAlphaMin, m_settings.general.autoTintAlphaMax));
     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.autoTintAlphaLocation, m_settings.general.autoTintAlpha ? 1 : 0);
     auto tintStrengthForRegion = [&](bool decorationRegion) {
+        const auto resourceClass = w->window()->resourceClass();
+        const bool plasmaPopup = resourceClass.compare(QStringLiteral("org.kde.plasmashell"), Qt::CaseInsensitive) == 0;
+        if (m_settings.general.excludeWidgets && plasmaPopup) {
+            return 0.0f;
+        }
         if (w->isDock() && m_settings.general.excludeDocks) {
             return 0.0f;
         }

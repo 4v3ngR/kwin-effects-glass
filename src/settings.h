@@ -58,6 +58,7 @@ struct GeneralSettings
     bool edgeLightingTooltip;
     bool excludeDocks;
     bool excludeDecorations;
+    bool excludeWidgets;
     bool excludeTooltips;
     bool excludeMenus;
     bool excludeOSD;

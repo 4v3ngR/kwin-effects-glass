@@ -91,6 +91,7 @@ void BlurSettings::read()
     general.edgeLightingTooltip = BlurConfig::edgeLightingTooltip();
     general.excludeDocks = BlurConfig::excludeDocks();
     general.excludeDecorations = BlurConfig::excludeDecorations();
+    general.excludeWidgets = BlurConfig::excludeWidgets();
     general.excludeTooltips = BlurConfig::excludeTooltips();
     general.excludeMenus = BlurConfig::excludeMenus();
     general.excludeOSD = BlurConfig::excludeOSD();
