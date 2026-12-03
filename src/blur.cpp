@@ -1542,21 +1542,15 @@ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &vi
                                 .translated(-scaledBackgroundRect.topLeft());
 #endif
     const BorderRadius nativeCornerRadius = cornerRadius.scaled(viewport.scale()).rounded();
+    const bool isPlasmaShellWindow = w->window()->resourceClass().compare(QStringLiteral("org.kde.plasmashell"), Qt::CaseInsensitive) == 0;
     const bool isRefractionExcluded =
         (m_settings.refraction.excludeDocks && w->isDock()) ||
         (m_settings.refraction.excludeTooltips && w->isTooltip()) ||
         (m_settings.refraction.excludeOSD && (w->isNotification() || w->isOnScreenDisplay())) ||
+        (m_settings.refraction.excludeWidgets && isPlasmaShellWindow) ||
         (m_settings.refraction.excludeMenus && !w->isTooltip() &&
             (w->isMenu() || w->isDropdownMenu() || w->isPopupMenu() || w->isPopupWindow())) ||
-        (m_settings.refraction.excludeWindows &&
-            !w->isDock() &&
-            !w->isTooltip() &&
-            !w->isNotification() &&
-            !w->isOnScreenDisplay() &&
-            !w->isMenu() &&
-            !w->isDropdownMenu() &&
-            !w->isPopupMenu() &&
-            !w->isPopupWindow());
+        (m_settings.refraction.excludeWindows && w->isNormalWindow() && !isPlasmaShellWindow);
 
     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.mvpMatrixLocation, projectionMatrix);
     m_roundedOnscreenPass.shader->setUniform(m_roundedOnscreenPass.colorMatrixLocation, colorMatrix);

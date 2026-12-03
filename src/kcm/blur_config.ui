@@ -956,7 +956,17 @@
               <item>
                <widget class="QCheckBox" name="kcfg_RefractionExcludeWindows">
                 <property name="text">
-                 <string>Windows</string>
+                 <string>Normal windows</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QCheckBox" name="kcfg_RefractionExcludeWidgets">
+                <property name="text">
+                 <string>Widgets</string>
+                </property>
+                <property name="toolTip">
+                 <string>Windows with the org.kde.plasmashell class.</string>
                 </property>
                </widget>
               </item>

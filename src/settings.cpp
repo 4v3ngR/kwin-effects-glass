@@ -127,6 +127,7 @@ void BlurSettings::read()
     refraction.bodyRefractionReach = std::clamp(BlurConfig::bodyRefractionReach(), 0, 80);
     refraction.bodyRefractionStrength = std::clamp(BlurConfig::bodyRefractionStrength(), 0, 100) / 100.0f;
     refraction.excludeWindows = BlurConfig::refractionExcludeWindows();
+    refraction.excludeWidgets = BlurConfig::refractionExcludeWidgets();
     refraction.excludeDocks = BlurConfig::refractionExcludeDocks();
     refraction.excludeMenus = BlurConfig::refractionExcludeMenus();
     refraction.excludeTooltips = BlurConfig::refractionExcludeTooltips();

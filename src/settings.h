@@ -103,6 +103,7 @@ struct RefractionSettings
     float bodyRefractionReach;
     float bodyRefractionStrength;
     bool excludeWindows;
+    bool excludeWidgets;
     bool excludeDocks;
     bool excludeMenus;
     bool excludeTooltips;

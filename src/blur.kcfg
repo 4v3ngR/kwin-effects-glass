@@ -251,6 +251,9 @@
         <entry name="RefractionExcludeWindows" type="Bool">
             <default>false</default>
         </entry>
+        <entry name="RefractionExcludeWidgets" type="Bool">
+            <default>false</default>
+        </entry>
         <entry name="RefractionExcludeDocks" type="Bool">
             <default>false</default>
         </entry>
